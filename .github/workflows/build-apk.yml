@@ -13,6 +13,12 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
+      # Repo chỉ có file zip thì giải nén bản mới nhất
+      - name: Giai nen
+        run: |
+          z=$(ls AIchat_v*.zip 2>/dev/null | sort -V | tail -n 1)
+          if [ -n "$z" ]; then unzip -oq "$z" -d src; fi
+
       - uses: actions/setup-java@v6
         with:
           distribution: temurin
